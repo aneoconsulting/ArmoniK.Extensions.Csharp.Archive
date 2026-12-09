@@ -23,10 +23,16 @@
       <meta name="loc:tocFilter" content="Filter by title">
       <meta name="loc:nextArticle" content="Next">
       <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
       <meta name="loc:themeLight" content="Light">
       <meta name="loc:themeDark" content="Dark">
       <meta name="loc:themeAuto" content="Auto">
       <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
       <meta name="loc:copy" content="Copy">
       <meta name="loc:downloadPdf" content="Download PDF">
 
@@ -89,7 +95,8 @@
 
 
   <h1 id="ArmoniK_DevelopmentKit_Client_Common_Submitter_ISubmitterService" data-uid="ArmoniK.DevelopmentKit.Client.Common.Submitter.ISubmitterService" class="text-break">
-Interface ISubmitterService  <a class="header-action link-secondary" title="View source" href="https://github.com/aneoconsulting/ArmoniK.Extensions.Csharp.Archive/blob/main/Client/src/Common/Submitter/ISubmitterService.cs/#L32"><i class="bi bi-code-slash"></i></a>
+    <span dir="auto">Interface ISubmitterService</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/aneoconsulting/ArmoniK.Extensions.Csharp.Archive/blob/main/Client/src/Common/Submitter/ISubmitterService.cs/#L32"><i class="bi bi-code-slash"></i></a>
   </h1>
 
   <div class="facts text-secondary">
@@ -139,11 +146,11 @@ public interface ISubmitterService : IDisposable</code></pre>
 </h2>
 
 
-  <a id="ArmoniK_DevelopmentKit_Client_Common_Submitter_ISubmitterService_SessionId_" data-uid="ArmoniK.DevelopmentKit.Client.Common.Submitter.ISubmitterService.SessionId*"></a>
+  <a id="ArmoniK_DevelopmentKit_Client_Common_Submitter_ISubmitterService_SessionId_" data-uid="ArmoniK.DevelopmentKit.Client.Common.Submitter.ISubmitterService.SessionId*" data-overload></a>
 
   <h3 id="ArmoniK_DevelopmentKit_Client_Common_Submitter_ISubmitterService_SessionId" data-uid="ArmoniK.DevelopmentKit.Client.Common.Submitter.ISubmitterService.SessionId">
-  SessionId
-  <a class="header-action link-secondary" title="View source" href="https://github.com/aneoconsulting/ArmoniK.Extensions.Csharp.Archive/blob/main/Client/src/Common/Submitter/ISubmitterService.cs/#L38"><i class="bi bi-code-slash"></i></a>
+    <span dir="auto">SessionId</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/aneoconsulting/ArmoniK.Extensions.Csharp.Archive/blob/main/Client/src/Common/Submitter/ISubmitterService.cs/#L38"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>The Id of the current session</p>
@@ -175,11 +182,11 @@ public interface ISubmitterService : IDisposable</code></pre>
 </h2>
 
 
-  <a id="ArmoniK_DevelopmentKit_Client_Common_Submitter_ISubmitterService_Submit_" data-uid="ArmoniK.DevelopmentKit.Client.Common.Submitter.ISubmitterService.Submit*"></a>
+  <a id="ArmoniK_DevelopmentKit_Client_Common_Submitter_ISubmitterService_Submit_" data-uid="ArmoniK.DevelopmentKit.Client.Common.Submitter.ISubmitterService.Submit*" data-overload></a>
 
   <h3 id="ArmoniK_DevelopmentKit_Client_Common_Submitter_ISubmitterService_Submit_System_String_System_Collections_Generic_IEnumerable_System_Byte____ArmoniK_DevelopmentKit_Client_Common_IServiceInvocationHandler_System_Int32_ArmoniK_Api_gRPC_V1_TaskOptions_" data-uid="ArmoniK.DevelopmentKit.Client.Common.Submitter.ISubmitterService.Submit(System.String,System.Collections.Generic.IEnumerable{System.Byte[]},ArmoniK.DevelopmentKit.Client.Common.IServiceInvocationHandler,System.Int32,ArmoniK.Api.gRPC.V1.TaskOptions)">
-  Submit(string, IEnumerable&lt;byte[]&gt;, IServiceInvocationHandler, int, TaskOptions?)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/aneoconsulting/ArmoniK.Extensions.Csharp.Archive/blob/main/Client/src/Common/Submitter/ISubmitterService.cs/#L75"><i class="bi bi-code-slash"></i></a>
+    <span dir="auto">Submit(string, IEnumerable&lt;byte[]&gt;, IServiceInvocationHandler, int, TaskOptions?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/aneoconsulting/ArmoniK.Extensions.Csharp.Archive/blob/main/Client/src/Common/Submitter/ISubmitterService.cs/#L75"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>The method submits a list of task with a list of arguments for each task which will be serialized into a byte[] for
@@ -229,11 +236,11 @@ If non null it will override the default taskOptions in SessionService for clien
 
 
 
-  <a id="ArmoniK_DevelopmentKit_Client_Common_Submitter_ISubmitterService_Submit_" data-uid="ArmoniK.DevelopmentKit.Client.Common.Submitter.ISubmitterService.Submit*"></a>
+  <a id="ArmoniK_DevelopmentKit_Client_Common_Submitter_ISubmitterService_Submit_" data-uid="ArmoniK.DevelopmentKit.Client.Common.Submitter.ISubmitterService.Submit*" data-overload></a>
 
   <h3 id="ArmoniK_DevelopmentKit_Client_Common_Submitter_ISubmitterService_Submit_System_String_System_Collections_Generic_IEnumerable_System_Object____ArmoniK_DevelopmentKit_Client_Common_IServiceInvocationHandler_System_Int32_ArmoniK_Api_gRPC_V1_TaskOptions_" data-uid="ArmoniK.DevelopmentKit.Client.Common.Submitter.ISubmitterService.Submit(System.String,System.Collections.Generic.IEnumerable{System.Object[]},ArmoniK.DevelopmentKit.Client.Common.IServiceInvocationHandler,System.Int32,ArmoniK.Api.gRPC.V1.TaskOptions)">
-  Submit(string, IEnumerable&lt;object[]&gt;, IServiceInvocationHandler, int, TaskOptions?)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/aneoconsulting/ArmoniK.Extensions.Csharp.Archive/blob/main/Client/src/Common/Submitter/ISubmitterService.cs/#L54"><i class="bi bi-code-slash"></i></a>
+    <span dir="auto">Submit(string, IEnumerable&lt;object[]&gt;, IServiceInvocationHandler, int, TaskOptions?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/aneoconsulting/ArmoniK.Extensions.Csharp.Archive/blob/main/Client/src/Common/Submitter/ISubmitterService.cs/#L54"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>The method submits a list of task with a list of arguments for each task which will be serialized into a byte[] for
@@ -283,11 +290,11 @@ If non null it will override the default taskOptions in SessionService for clien
 
 
 
-  <a id="ArmoniK_DevelopmentKit_Client_Common_Submitter_ISubmitterService_SubmitAsync_" data-uid="ArmoniK.DevelopmentKit.Client.Common.Submitter.ISubmitterService.SubmitAsync*"></a>
+  <a id="ArmoniK_DevelopmentKit_Client_Common_Submitter_ISubmitterService_SubmitAsync_" data-uid="ArmoniK.DevelopmentKit.Client.Common.Submitter.ISubmitterService.SubmitAsync*" data-overload></a>
 
   <h3 id="ArmoniK_DevelopmentKit_Client_Common_Submitter_ISubmitterService_SubmitAsync_System_String_System_Byte___ArmoniK_DevelopmentKit_Client_Common_IServiceInvocationHandler_System_Int32_ArmoniK_Api_gRPC_V1_TaskOptions_System_Threading_CancellationToken_" data-uid="ArmoniK.DevelopmentKit.Client.Common.Submitter.ISubmitterService.SubmitAsync(System.String,System.Byte[],ArmoniK.DevelopmentKit.Client.Common.IServiceInvocationHandler,System.Int32,ArmoniK.Api.gRPC.V1.TaskOptions,System.Threading.CancellationToken)">
-  SubmitAsync(string, byte[], IServiceInvocationHandler, int, TaskOptions?, CancellationToken)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/aneoconsulting/ArmoniK.Extensions.Csharp.Archive/blob/main/Client/src/Common/Submitter/ISubmitterService.cs/#L114"><i class="bi bi-code-slash"></i></a>
+    <span dir="auto">SubmitAsync(string, byte[], IServiceInvocationHandler, int, TaskOptions?, CancellationToken)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/aneoconsulting/ArmoniK.Extensions.Csharp.Archive/blob/main/Client/src/Common/Submitter/ISubmitterService.cs/#L114"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>The method submit with one serialized argument that will send as byte[] MethodName(byte[]   argument).</p>
@@ -338,11 +345,11 @@ If non null it will override the default taskOptions in SessionService for clien
 
 
 
-  <a id="ArmoniK_DevelopmentKit_Client_Common_Submitter_ISubmitterService_SubmitAsync_" data-uid="ArmoniK.DevelopmentKit.Client.Common.Submitter.ISubmitterService.SubmitAsync*"></a>
+  <a id="ArmoniK_DevelopmentKit_Client_Common_Submitter_ISubmitterService_SubmitAsync_" data-uid="ArmoniK.DevelopmentKit.Client.Common.Submitter.ISubmitterService.SubmitAsync*" data-overload></a>
 
   <h3 id="ArmoniK_DevelopmentKit_Client_Common_Submitter_ISubmitterService_SubmitAsync_System_String_System_Object___ArmoniK_DevelopmentKit_Client_Common_IServiceInvocationHandler_System_Int32_ArmoniK_Api_gRPC_V1_TaskOptions_System_Threading_CancellationToken_" data-uid="ArmoniK.DevelopmentKit.Client.Common.Submitter.ISubmitterService.SubmitAsync(System.String,System.Object[],ArmoniK.DevelopmentKit.Client.Common.IServiceInvocationHandler,System.Int32,ArmoniK.Api.gRPC.V1.TaskOptions,System.Threading.CancellationToken)">
-  SubmitAsync(string, object[], IServiceInvocationHandler, int, TaskOptions?, CancellationToken)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/aneoconsulting/ArmoniK.Extensions.Csharp.Archive/blob/main/Client/src/Common/Submitter/ISubmitterService.cs/#L94"><i class="bi bi-code-slash"></i></a>
+    <span dir="auto">SubmitAsync(string, object[], IServiceInvocationHandler, int, TaskOptions?, CancellationToken)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/aneoconsulting/ArmoniK.Extensions.Csharp.Archive/blob/main/Client/src/Common/Submitter/ISubmitterService.cs/#L94"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>The method submit with one serialized argument that will send as byte[] MethodName(byte[]   argument).</p>
