@@ -14,4 +14,5 @@ RUN dotnet publish -a "${TARGETARCH}" --self-contained -c Release -f "${FRAMEWOR
 FROM ${WORKER_DLL_IMAGE} AS final
 
 ENV ServiceAssemblyPath=/guest
+ENV FileStorageType=FS
 COPY --from=build /src/Tests/ArmoniK.EndToEndTests/publish/ArmoniK.EndToEndTests.Worker/1.0.0-700/ /guest
