@@ -1,0 +1,20 @@
+{
+  "$schema": "https://raw.githubusercontent.com/dotnet/docfx/main/schemas/docfx.schema.json",
+  "metadata": [
+    {
+      "src": [
+        {
+          "src": ".",
+          "files": [
+            "Client/src/**/*.csproj",
+            "Common/src/**/*.csproj",
+            "Worker/src/**/*.csproj"
+          ]
+        }
+      ],
+      "outputFormat": "markdown",
+      "output": ".docs/content/csharp",
+      "namespaceLayout": "nested"
+    }
+  ]
+}

@@ -1,15 +1,20 @@
 # ArmoniK.Extensions.CSharp
 
-- [ArmoniK.Extensions.CSharp](#armonikextensionscsharp)
-- [Introduction <a name="introduction"></a>](#introduction-)
-- [API Reference](#api-reference)
+[![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 
-# Introduction <a name="introduction"></a>
+## Overview
 
-You will find all High Level API for ArmoniK and the common code to API to develop your own API
+This project contains the high-level C# APIs for [ArmoniK](https://github.com/aneoconsulting/ArmoniK), and the common code needed to develop your own API on top of it.
 
-Go to API Reference of API on this link [API Reference](https://aneoconsulting.github.io/ArmoniK.Extensions.Csharp/api/index.html)
+## Documentation
 
-# [API Reference](https://aneoconsulting.github.io/ArmoniK.Extensions.Csharp/api/index.html)
+Full documentation (user guide, API reference, contributing guide) lives under [`.docs/`](.docs/) and is built with Sphinx. To build it locally:
 
-- [API Reference](https://aneoconsulting.github.io/ArmoniK.Extensions.Csharp/api/index.html)
+```bash
+python -m venv .venv-doc && source .venv-doc/bin/activate
+pip install -r .docs/requirements.txt
+tools/generate-csharp-doc.sh
+sphinx-build -M html .docs build
+```
+
+Outputs are written to `build/html/index.html`. See [`.docs/README.md`](.docs/README.md) for details.
