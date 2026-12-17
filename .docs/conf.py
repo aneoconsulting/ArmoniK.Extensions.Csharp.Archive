@@ -44,7 +44,7 @@ myst_heading_anchors = 3
 html_context = {
     "display_github": True,  # Integrate GitHub
     "github_user": "aneoconsulting",  # Username
-    "github_repo": "ArmoniK.Extensions.Csharp",  # Repo name
+    "github_repo": "ArmoniK.Extensions.Csharp,Archive",  # Repo name
     "github_version": "main",  # Version
     "conf_py_path": "/.docs/",  # Path in the checkout to the docs root
 }
