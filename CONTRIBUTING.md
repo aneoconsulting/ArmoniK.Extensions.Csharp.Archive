@@ -20,7 +20,7 @@ When necessary, maintainers can release a new version. This new version will pub
 2. Make sure that ArmoniK.Api.* versions are releases
   1. `git grep '"ArmoniK\.Api\.'` to check which version is used. You can also see that with any editor in csproj files.
   2. If the versions are not a release, a PR should be opened to update them.
-3. Make sure that the version of ArmoniK.Core in the pipeline is a release compatible with the version of ArmoniK.Api used in this project. ArmoniK.Core version should be updated in [this file](.github/workflows/build.yml)
+3. Make sure that the version of ArmoniK.Core in the pipeline is a release compatible with the version of ArmoniK.Api used in this project. ArmoniK.Core version should be updated in [this file](https://github.com/aneoconsulting/ArmoniK.Extensions.Csharp/blob/main/.github/workflows/build.yml)
   1. `git grep core-version` to check which version is used. You can also see that with any editor the workflow file.
   2. If the versions are not a release, a PR should be opened to update them.
 4. Make sure all tests pass in the pipelines
