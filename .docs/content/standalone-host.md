@@ -56,7 +56,7 @@ dotnet run -f net10.0 --no-launch-profile
 | `target_zip_path` | Folder where the worker copies the zip before extracting it (default `/data`) |
 | `ServiceAssemblyPath` | Folder where the worker extracts the application (default `/tmp/assemblies`) |
 
-Give each worker its own `target_zip_path` and `ServiceAssemblyPath`, so that two workers never write the same files. Once both workers listen, the host logs `Compute slot N started` for each slot.
+Give each worker its own `target_zip_path` and `ServiceAssemblyPath`, so that two workers never write the same files. Once both workers listen, the host logs `Compute slot {Slot} started` for each slot. The logs are compact JSON: a message is its template, with its values in separate fields, for instance `"@mt":"Compute slot {Slot} started","Slot":0`, so search for the template, not for `Compute slot 0 started`.
 
 This page does not cover the published image `dockerhubaneo/armonik_worker_dll`.
 
@@ -75,4 +75,4 @@ With two slots, 36 tests pass and 1 is skipped, in about two minutes.
 
 **The tests do not end, and the worker logs `Cannot find the FileStorageType in the IConfiguration. Please make sure you have properly set the field [FileStorageType]`.** Set `FileStorageType=FS` and `target_data_path` on every worker.
 
-**The tests do not end, and the host logged `Compute slot N waits for its worker` but never `Compute slot N started`.** A slot has no worker, or its worker listens on another path than the `WorkerAddress` the host logs.
+**The tests do not end, and the host logged `Compute slot {Slot} waits for its worker...` for a slot but never `Compute slot {Slot} started`.** A slot has no worker, or its worker listens on another path than the `WorkerAddress` field of that log line.
