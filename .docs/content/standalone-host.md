@@ -6,7 +6,7 @@ It was tested on Linux with the .NET 10 SDK only, so every `dotnet` command belo
 
 ## Step 1: Start the host
 
-The end-to-end tests submit to the default partition, which is also the host's, so the host needs no partition setting. Start it with two slots and a short absolute data folder (the slot sockets live in it, and Unix socket paths are limited to about 100 characters):
+The end-to-end tests submit to the default partition, which is also the host's, so the host needs no partition setting. Start it with two slots and a short absolute data folder (the slot sockets live in it, and Unix socket paths are limited to about 100 characters). From the folder holding the ArmoniK.Core clone:
 
 ```bash
 cd ArmoniK.Core/Standalone/src
@@ -17,13 +17,13 @@ The host listens on `http://localhost:5001` (HTTP/2, no TLS, no authentication) 
 
 ## Step 2: Build the application package
 
-The `DLLWorker` loads the application from a zip named `<ApplicationName>-v<ApplicationVersion>.zip`, read from a local folder when `FileStorageType=FS`. Build the zip of the end-to-end test worker and copy it into such a folder:
+The `DLLWorker` loads the application from a zip named `<ApplicationName>-v<ApplicationVersion>.zip`, read from a local folder when `FileStorageType=FS`. Build the zip of the end-to-end test worker and copy it into such a folder, from the root of this repository:
 
 ```bash
 cd Tests/ArmoniK.EndToEndTests/ArmoniK.EndToEndTests.Worker
 dotnet publish --self-contained -c Release -r linux-x64 -f net10.0 .
 mkdir -p /tmp/armonik/apps
-cp ../packages/ArmoniK.EndToEndTests.Worker-v1.0.0-700.zip /tmp/armonik/apps/
+cp ../packages/ArmoniK.EndToEndTests.Worker-v*.zip /tmp/armonik/apps/
 ```
 
 `Tests/endToEndTests.sh` is not needed here: it reads the cluster address and the shared folder with `kubectl`.
@@ -43,7 +43,7 @@ FileStorageType=FS \
 target_data_path=/tmp/armonik/apps \
 target_zip_path=/tmp/armonik/dllworker/slot$N/zip \
 ServiceAssemblyPath=/tmp/armonik/dllworker/slot$N/assemblies \
-dotnet run -f net10.0
+dotnet run -f net10.0 --no-launch-profile
 ```
 
 | Variable | Meaning |
@@ -56,13 +56,13 @@ dotnet run -f net10.0
 | `target_zip_path` | Folder where the worker copies the zip before extracting it (default `/data`) |
 | `ServiceAssemblyPath` | Folder where the worker extracts the application (default `/tmp/assemblies`) |
 
-Each worker gets its own `target_zip_path` and `ServiceAssemblyPath`, so that two workers never write the same files. Running two workers with shared folders was not tested. Once both workers listen, the host logs `Compute slot N started` for each slot.
+Each worker needs its own `target_zip_path` and `ServiceAssemblyPath`, so that two workers never write the same files. Once both workers listen, the host logs `Compute slot N started` for each slot.
 
-The published image `dockerhubaneo/armonik_worker_dll` was not tested against the standalone host.
+This page does not cover the published image `dockerhubaneo/armonik_worker_dll`.
 
 ## Step 4: Run the end-to-end tests
 
-The tests read the control plane address from `Grpc:EndPoint`; the committed `appsettings.json` does not point to the host, so set it in the environment:
+The tests read the control plane address from `Grpc:EndPoint`; the committed `appsettings.json` does not point to the host, so set it in the environment. From the root of this repository:
 
 ```bash
 cd Tests/ArmoniK.EndToEndTests/ArmoniK.EndToEndTests.Client
@@ -75,4 +75,4 @@ With two slots, 36 tests pass and 1 is skipped, in about two minutes.
 
 **The tests do not end, and the worker logs `Cannot find the FileStorageType in the IConfiguration. Please make sure you have properly set the field [FileStorageType]`.** Set `FileStorageType=FS` and `target_data_path` on every worker.
 
-**The tests do not end, and the host keeps logging `Compute slot N waits for its worker`.** A slot has no worker, or its worker listens on another path than the `WorkerAddress` the host logs.
+**The tests do not end, and the host logged `Compute slot N waits for its worker` but never `Compute slot N started`.** A slot has no worker, or its worker listens on another path than the `WorkerAddress` the host logs.
