@@ -56,7 +56,7 @@ dotnet run -f net10.0 --no-launch-profile
 | `target_zip_path` | Folder where the worker copies the zip before extracting it (default `/data`) |
 | `ServiceAssemblyPath` | Folder where the worker extracts the application (default `/tmp/assemblies`) |
 
-Each worker needs its own `target_zip_path` and `ServiceAssemblyPath`, so that two workers never write the same files. Once both workers listen, the host logs `Compute slot N started` for each slot.
+Give each worker its own `target_zip_path` and `ServiceAssemblyPath`, so that two workers never write the same files. Once both workers listen, the host logs `Compute slot N started` for each slot.
 
 This page does not cover the published image `dockerhubaneo/armonik_worker_dll`.
 
