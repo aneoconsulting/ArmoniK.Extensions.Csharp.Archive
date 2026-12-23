@@ -217,7 +217,7 @@ jobs:
          dotnet test --runtime linux-x64 -f net8.0 --logger "trx;LogFileName=test-results.trx"
          
       - name: Test Report
-        uses: dorny/test-reporter@cfe4f467e06cc05e761e95598cef167f4cdde525 # v3
+        uses: dorny/test-reporter@14de1c42f731ff496d1e7aab59552145f4d84f13 # v3
         if: success() || failure()
         with:
           name: "IntegrationTests tls:${{ matrix.tls }} mtls:${{ matrix.mtls }} val:${{ matrix.sslvalidation }} ca:${{ matrix.useca }}"
